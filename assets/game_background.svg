@@ -1,0 +1,9 @@
+<svg width="1024" height="768" xmlns="http://www.w3.org/2000/svg">
+ <rect width="100%" height="100%" fill="#1a1a2e"/>
+ <rect y="100" width="100%" height="668" fill="#2d4a22"/>
+ <!-- Moon -->
+ <circle cx="900" cy="80" r="50" fill="#f4f6f0" opacity="0.8"/>
+ <!-- Grid hints -->
+ <path d="M250 100 V768 M350 100 V768 M450 100 V768 M550 100 V768 M650 100 V768 M750 100 V768 M850 100 V768 M950 100 V768" stroke="#000" stroke-opacity="0.1"/>
+ <path d="M250 200 H1024 M250 300 H1024 M250 400 H1024 M250 500 H1024 M250 600 H1024 M250 700 H1024" stroke="#000" stroke-opacity="0.1"/>
+</svg>

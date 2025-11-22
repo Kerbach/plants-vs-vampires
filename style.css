@@ -1,0 +1,229 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a;
+    display: block;
+    height: 100vh;
+    font-family: 'Roboto', sans-serif;
+    overflow: hidden;
+}
+
+#game-container {
+    position: absolute;
+    width: 1024px;
+    height: 768px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    background-color: #000;
+    top: 0;
+    left: 0;
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#top-bar {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    gap: 20px;
+    pointer-events: auto;
+}
+
+#sun-counter {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    border: 2px solid #ffd700;
+}
+
+#sun-counter img {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+}
+
+#score-counter,
+#lives-counter {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 20px;
+    font-family: 'Creepster', cursive;
+    letter-spacing: 1px;
+}
+
+#plant-selection {
+    position: absolute;
+    top: 80px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.plant-card {
+    width: 80px;
+    height: 90px;
+    background: rgba(50, 50, 50, 0.8);
+    border: 2px solid #444;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s, border-color 0.1s;
+}
+
+.plant-card:hover {
+    transform: scale(1.05);
+    border-color: #fff;
+}
+
+.plant-card.selected {
+    border-color: #ffd700;
+    box-shadow: 0 0 10px #ffd700;
+    background: rgba(80, 80, 80, 0.9);
+}
+
+.plant-card img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.plant-card .cost {
+    margin-top: 5px;
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    pointer-events: auto;
+    z-index: 100;
+}
+
+#game-over-screen.hidden {
+    display: none;
+}
+
+#game-over-screen h1 {
+    font-family: 'Creepster', cursive;
+    font-size: 80px;
+    color: #ff3333;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+#game-over-screen p {
+    font-size: 24px;
+    margin-bottom: 40px;
+}
+
+#game-over-screen button {
+    padding: 15px 40px;
+    font-size: 24px;
+    font-family: 'Creepster', cursive;
+    background: #ff3333;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#game-over-screen button:hover {
+    background: #cc0000;
+}
+
+#start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    pointer-events: auto;
+    z-index: 100;
+}
+
+#start-screen.hidden {
+    display: none;
+}
+
+#start-screen h1 {
+    font-family: 'Creepster', cursive;
+    font-size: 80px;
+    color: #ffd700;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ffaa00;
+}
+
+.difficulty-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.difficulty-buttons button {
+    padding: 15px 30px;
+    font-size: 24px;
+    font-family: 'Creepster', cursive;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.difficulty-buttons button:hover {
+    transform: scale(1.1);
+}
+
+.btn-easy {
+    background: #4caf50;
+}
+
+.btn-medium {
+    background: #ff9800;
+}
+
+.btn-hard {
+    background: #f44336;
+}

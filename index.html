@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planta vs Vampiros by Yuri Matheus</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Roboto:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="game-container">
+        <div id="ui-layer">
+            <div id="top-bar">
+                <div id="sun-counter">
+                    <img src="assets/sun_icon.svg" alt="Sun">
+                    <span id="sun-amount">5000</span>
+                </div>
+                <div id="score-counter">Score: <span id="score">0</span></div>
+                <div id="lives-counter">Lives: <span id="lives">3</span></div>
+            </div>
+            <div id="plant-selection">
+                <div class="plant-card" onclick="selectPlant('garlic', 100)" data-plant="garlic">
+                    <img src="assets/plant_garlic_blaster.svg" alt="Garlic">
+                    <span>100</span>
+                </div>
+                <div class="plant-card" onclick="selectPlant('cross', 50)" data-plant="cross">
+                    <img src="assets/plant_cross_wall.svg" alt="Cross">
+                    <span>50</span>
+                </div>
+                <div class="plant-card" onclick="selectPlant('holy', 175)" data-plant="holy">
+                    <img src="assets/plant_holy_water_lobber.svg" alt="Holy">
+                    <span>175</span>
+                </div>
+                <div class="plant-card" onclick="selectPlant('cherry', 150)" data-plant="cherry">
+                    <img src="assets/plant_cherry_bomb.svg" alt="Cherry">
+                    <span>150</span>
+                </div>
+                <div class="plant-card" onclick="selectPlant('rose', 1000)" data-plant="rose">
+                    <img src="assets/plant_rose.svg" alt="Rose">
+                    <span>1000</span>
+                </div>
+                <div class="plant-card" onclick="selectPlant('samambaia', 250)" data-plant="samambaia">
+                    <img src="assets/plant_samambaia.svg" alt="Samambaia">
+                    <span>250</span>
+                </div>
+            </div>
+            <div id="game-over-screen" class="hidden">
+                <h1>GAME OVER</h1>
+                <p>Você sobreviveu por <span id="final-score">0</span> pontos.</p>
+                <button onclick="restartGame()">Jogar Novamente</button>
+            </div>
+            <div id="start-screen">
+                <h1>Planta vs Vampiros</h1>
+                <h2>Feito por Yuri Matheus</h2>
+                <p>Escolha a Dificuldade:</p>
+                <div class="difficulty-buttons">
+                    <button onclick="startGame('easy')" class="btn-easy">Fácil</button>
+                    <button onclick="startGame('medium')" class="btn-medium">Médio</button>
+                    <button onclick="startGame('hard')" class="btn-hard">Difícil</button>
+                </div>
+            </div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+    </div>
+    <script src="game.js"></script>
+</body>
+
+</html>
