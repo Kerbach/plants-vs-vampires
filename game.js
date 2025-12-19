@@ -246,7 +246,7 @@ class Vampire {
                     plant.health -= this.damage;
                     if (plant.health <= 0) {
                         if (plant.type === 'samambaia') {
-                            gameState.vampires = []; // Kill all vampires
+                            gameState.vampires.forEach(v => v.health = 0); // Kill all vampires safely
                         }
                         gameState.grid[col][row] = null;
                     }
@@ -591,6 +591,7 @@ function gameLoop() {
     // Update & Draw Vampires
     for (let i = gameState.vampires.length - 1; i >= 0; i--) {
         let v = gameState.vampires[i];
+        if (!v) continue; // Safety check
         if (v.health <= 0) {
             gameState.score += 10;
             gameState.vampires.splice(i, 1);
